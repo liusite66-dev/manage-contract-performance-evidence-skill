@@ -1,0 +1,4 @@
+interface:
+  display_name: "中国商事合同履约管理与证据台账"
+  short_description: "持续跟踪合同义务、履行材料、金额差额、期限风险与纠纷证据缺口"
+  default_prompt: "使用 $manage-contract-performance-evidence-skill 为这份合同建立履约台账，或根据新增材料更新上一版台账。"

@@ -1,0 +1,6 @@
+{
+  "name": "manage-contract-performance-evidence-skill",
+  "version": "1.0.0",
+  "description": "Build and incrementally update a Chinese commercial-contract performance and evidence ledger.",
+  "author": {"name": "liusite66-dev"}
+}

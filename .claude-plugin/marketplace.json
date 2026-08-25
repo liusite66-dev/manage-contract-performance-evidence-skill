@@ -1,0 +1,6 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "manage-contract-performance-evidence-skill",
+  "owner": {"name": "liusite66-dev"},
+  "plugins": [{"name":"manage-contract-performance-evidence-skill","source":"./","description":"Build and incrementally update a Chinese commercial-contract performance and evidence ledger."}]
+}

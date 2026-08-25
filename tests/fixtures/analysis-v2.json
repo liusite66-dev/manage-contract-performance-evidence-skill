@@ -1,0 +1,17 @@
+{
+  "contract": {"name":"云服务合同","contract_id":"CTR-001","party_a":"甲公司","party_b":"乙公司","type":"服务","currency":"CNY","tax_basis":"含税"},
+  "obligations": [
+    {"id":"OB-001","category":"交付","title":"完成系统交付","responsible_party":"乙方","counterparty":"甲方","condition":"合同生效","trigger_fact":"合同生效","due_rule":"2026年8月31日前","due_date":"2026-08-31","calculable":true,"amount":"","currency":"CNY","tax_basis":"含税","status":"待履行","required_evidence":"交付清单","source_locator":"主合同段落3"},
+    {"id":"OB-002","category":"验收","title":"完成验收","responsible_party":"双方","counterparty":"双方","condition":"系统交付","trigger_fact":"系统交付","due_rule":"未约定具体天数","due_date":"","calculable":false,"amount":"","currency":"CNY","tax_basis":"含税","status":"未触发","required_evidence":"验收单","source_locator":"主合同段落3"},
+    {"id":"OB-003","category":"付款","title":"支付首期服务费","responsible_party":"甲方","counterparty":"乙方","condition":"验收完成且收到合规发票","trigger_fact":"验收完成且收到发票","due_rule":"触发后10日","due_date":"","calculable":false,"amount":"100000.00","currency":"CNY","tax_basis":"含税","status":"已履行待核验","required_evidence":"发票；付款回单","source_locator":"主合同段落3"}
+  ],
+  "dependencies": [{"from_id":"OB-001","to_id":"OB-002","relation":"交付后验收"},{"from_id":"OB-002","to_id":"OB-003","relation":"验收且收到发票后付款"}],
+  "materials": [{"id":"EV-001","name":"首期发票","type":"发票","source_file":"首期发票.txt","locator":"全文","formed_at":"2026-08-25","summary":"价税合计100000元","ocr_review_required":false,"risk":"尚缺验收和付款材料"}],
+  "performance_events": [{"id":"PE-001","obligation_id":"OB-003","date":"2026-08-25","fact":"收到首期发票","evidence_ids":"EV-001","confirmed_by_user":false}],
+  "evidence_matrix": [{"obligation_id":"OB-003","condition_and_deadline":"验收且收到发票后10日","performance_fact":"已取得金额一致发票，未见验收和付款","evidence_ids":"EV-001","status":"已履行待核验","gap":"缺少验收单和付款回单"}],
+  "reconciliation": [{"id":"RC-001","obligation_id":"OB-003","batch":"首期","contract_amount":"100000.00","invoice_amount":"100000.00","paid_amount":"0.00","currency":"CNY","tax_basis":"含税","difference":"100000.00","result":"发票一致，尚未付款","evidence_ids":"EV-001"}],
+  "timeline": [{"date":"2026-08-25","event":"开具首期发票","obligation_id":"OB-003","evidence_ids":"EV-001","source_locator":"首期发票全文"}],
+  "risks": [{"id":"R-001","obligation_id":"OB-003","level":"中","issue":"付款前置条件未完整证明","reason":"缺少验收单","action":"取得验收单后再确定付款期限","source_locator":"主合同段落3；发票全文"}],
+  "gaps": [{"id":"G-001","obligation_id":"OB-003","missing_fact":"验收和付款情况","suggested_material":"验收单、付款回单","holder":"双方及银行","acquisition":"补充归档","priority":"高"}],
+  "legal_sources": [], "processing_records": [{"subject":"首期发票.txt","status":"成功","method":"本地文本提取","note":"仅证明开票信息，未认定真实性"}]
+}
